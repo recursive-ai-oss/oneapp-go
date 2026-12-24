@@ -4,6 +4,7 @@ import (
 	"strings"
 
 	"recursiveai.org/go/onerender"
+	"recursiveai.org/go/oneui/changeset"
 )
 
 // A browser shows a listener's changes to the document at once, so the default
@@ -22,6 +23,11 @@ func (d *Document) afterListeners(e *onerender.Event) {
 	}
 	el, id := d.actionElement(e)
 	checkable := el == "input" && d.checkable(id)
+	// The details element this summary is about to toggle.
+	details := changeset.NodeID(0)
+	if e.Type == "click" && el == "summary" {
+		details = d.detailsOf(id)
+	}
 	_ = d.applyQueued() // OnError has heard
 	// Asking for a control's state brings the page's controls up to date with
 	// the edit, so an input whose type changed acts as what it is now.
@@ -29,21 +35,39 @@ func (d *Document) afterListeners(e *onerender.Event) {
 	if e.Type != "click" {
 		return
 	}
-	// The page tests a button's disabled state before the click and not again;
-	// a button its listeners disabled does nothing (HTML Standard section
-	// 4.10.6). No listener is left to see the cancellation. A checkbox or
-	// radio button is not cancelled: disabling one does not stop its input and
-	// change events (section 4.10.5).
 	switch {
 	case checkable:
 		// A box that became another kind of input has no input or change
-		// event to fire; the page only remembers what it was.
+		// event to fire; the page only remembers what it was. A radio button
+		// or checkbox that was disabled is not cancelled: that does not stop
+		// its events (HTML Standard section 4.10.5).
 		if d.ref.Node(d.NodeOf(id)) != nil && !d.checkable(id) {
 			e.PreventDefault()
 		}
-	case (el == "button" || el == "input") && d.page.Disabled(id):
+	case details != 0 && d.detailsOf(id) != details:
+		// A summary its listeners took away from its details element is no
+		// longer the summary for it, and toggles nothing (HTML Standard
+		// section 4.11.2). No listener is left to see the cancellation.
 		e.PreventDefault()
 	}
+}
+
+// detailsOf returns the details element the node with page id p is the summary
+// of, its first summary child, or 0.
+func (d *Document) detailsOf(p onerender.NodeID) changeset.NodeID {
+	n := d.ref.Node(d.NodeOf(p))
+	if n == nil || n.Parent() == nil || n.Parent().Tag() != "details" {
+		return 0
+	}
+	for _, c := range n.Parent().Children() {
+		if c.Tag() == "summary" {
+			if c == n {
+				return n.Parent().ID()
+			}
+			break
+		}
+	}
+	return 0
 }
 
 // actsNext reports whether the page goes on to do something of its own that

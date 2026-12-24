@@ -220,7 +220,9 @@ func TestEnterSubmit(t *testing.T) {
 		{"nothing", "field", "send", "click", keep, 1},
 		{"click disables", "field", "send", "click", set("disabled", ""), 0},
 		{"keydown disables", "field", "field", "keydown", set("disabled", ""), 0},
-		{"keydown removes", "field", "field", "keydown", drop, 0},
+		// Without its button the form has one field left, and Enter in it
+		// submits the form (HTML Standard section 4.10.21.2).
+		{"keydown removes", "field", "field", "keydown", drop, 1},
 		{"beforeinput disables", "field", "field", "beforeinput", set("disabled", ""), 0},
 		{"change disables", "field", "field", "change", set("disabled", ""), 0},
 		{"keydown on button disables", "send", "send", "keydown", set("disabled", ""), 0},
@@ -449,6 +451,9 @@ func TestClickListenerAndSummary(t *testing.T) {
 		{"nothing", keep, true},
 		{"preventDefault", prevent, false},
 		{"removes summary", drop, false},
+		{"moves summary", func(s *scripted, id string, _ *oneui.Event) {
+			s.Context().Move(s.root, s.ids[id], 0)
+		}, false},
 	} {
 		for _, by := range []string{"mouse", "Enter"} {
 			t.Run(c.name+"/"+by, func(t *testing.T) {

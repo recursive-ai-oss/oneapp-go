@@ -27,27 +27,12 @@ var (
 
 func compiledShaders() (shaders, error) {
 	shadersOnce.Do(func() {
-		res, err := oneshader.Compile(uiSource,
-			oneshader.WithName("ui.hlsl"),
-			oneshader.WithDXILPixelPosition(true),
-			oneshader.WithTargets(oneshader.TargetSPIRV, oneshader.TargetIR, oneshader.TargetMSL, oneshader.TargetDXIL),
-			oneshader.WithEntryPoints(
-				oneshader.EntryRequest{Name: "vs", Stage: oneshader.StageVertex},
-				oneshader.EntryRequest{Name: "ps", Stage: oneshader.StagePixel}))
-		if err != nil {
-			shadersErr = fmt.Errorf("gpu2d: compile shaders: %w", err)
-			return
-		}
-		if !res.Success() {
-			shadersErr = fmt.Errorf("gpu2d: compile shaders: %v", res.Errors())
-			return
-		}
-		vs, err := entryOf(res, "vs", oneshader.StageVertex)
+		vs, err := compileEntry("vs", oneshader.StageVertex)
 		if err != nil {
 			shadersErr = err
 			return
 		}
-		ps, err := entryOf(res, "ps", oneshader.StagePixel)
+		ps, err := compileEntry("ps", oneshader.StagePixel)
 		if err != nil {
 			shadersErr = err
 			return
@@ -55,6 +40,25 @@ func compiledShaders() (shaders, error) {
 		shadersVal = shaders{vs: vs, ps: ps}
 	})
 	return shadersVal, shadersErr
+}
+
+// compileEntry compiles one entry point of the shader source. Each stage is
+// compiled on its own: from one compilation of both, onegpu's software backend
+// takes the vertex shader's outputs for color outputs of the pixel shader and
+// panics, on every machine without a usable graphics card.
+func compileEntry(name string, stage oneshader.Stage) (*shader.Entry, error) {
+	res, err := oneshader.Compile(uiSource,
+		oneshader.WithName("ui.hlsl"),
+		oneshader.WithDXILPixelPosition(true),
+		oneshader.WithTargets(oneshader.TargetSPIRV, oneshader.TargetIR, oneshader.TargetMSL, oneshader.TargetDXIL),
+		oneshader.WithEntryPoints(oneshader.EntryRequest{Name: name, Stage: stage}))
+	if err != nil {
+		return nil, fmt.Errorf("gpu2d: compile shader %s: %w", name, err)
+	}
+	if !res.Success() {
+		return nil, fmt.Errorf("gpu2d: compile shader %s: %v", name, res.Errors())
+	}
+	return entryOf(res, name, stage)
 }
 
 // entryOf converts one compiled entry point and its reflection into the value

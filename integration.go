@@ -350,7 +350,7 @@ func WithOpenLinks(on bool) Option {
 // their dispatch has finished.
 func (w *Window) watch() {
 	w.doc.Page().SetEventObserver(func(e *onerender.Event) {
-		if e.Type == "click" || e.Type == "keydown" && (e.Key == "Enter" || e.Key == "ArrowLeft" || e.Key == "ArrowRight" || e.Key == "[" || e.Key == "]") {
+		if e.Type == "click" || e.Type == "keydown" && (e.Key == "ArrowLeft" || e.Key == "ArrowRight" || e.Key == "[" || e.Key == "]") {
 			d := pendingDefault{event: e}
 			if e.Type == "click" {
 				// The link is the one the click was at, whatever its listeners
@@ -373,12 +373,6 @@ func (w *Window) defaults() {
 		switch {
 		case e.Type == "click" && (e.Button == 0):
 			w.followLink(e.Target, link)
-		case e.Key == "Enter" && e.Modifiers == 0:
-			// Enter on a focused link is a click on it.
-			if w.linkAt(e.Target) != nil {
-				w.fail(w.doc.Guard(func() { w.doc.Page().Activate(e.Target) }))
-				w.doc.MarkDirty()
-			}
 		case e.Type == "keydown":
 			if r := w.Router(); r != nil {
 				switch historyKey(e.Key, e.Modifiers, runtime.GOOS == "darwin") {
