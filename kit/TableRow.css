@@ -1,0 +1,3 @@
+.row { border-bottom: 1px solid var(--border); }
+.row:hover { background-color: oklch(var(--muted-lch) / 0.5); }
+.row[data-state="selected"] { background-color: var(--muted); }

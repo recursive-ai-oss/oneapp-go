@@ -1,0 +1,2 @@
+.message { position: relative; display: flex; width: 100%; min-width: 0; flex-direction: row; gap: 8px; font-size: 14px; }
+.end { flex-direction: row-reverse; }

@@ -1,0 +1,5 @@
+.scroller { position: relative; }
+.log { overflow-y: auto; outline: none; font-size: 14px; }
+.log:focus-visible { box-shadow: 0 0 0 3px oklch(0.708 0 0 / 0.5); }
+.message { padding: 4px 8px; }
+.latest { position: absolute; bottom: 8px; left: 50%; width: 32px; height: 32px; margin-left: -16px; padding: 0; border: 1px solid var(--border); border-radius: 9999px; background-color: var(--background); color: inherit; cursor: pointer; }

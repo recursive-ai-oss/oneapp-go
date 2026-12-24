@@ -1,0 +1,46 @@
+<div class="{rootClass()}" role="textbox" aria-multiline="true" aria-readonly="{ariaReadOnly()}" aria-label="{Label}" aria-placeholder="{Placeholder}" on:keydown="{key(e)}">
+  <div class="scroll" ref="{Scroll}" on:mousedown="{bodyDown(e)}">
+    <div class="content" ref="{Content}">
+      <template if="{blockMode()}">
+        <template each="{blockList()}" item="b" key="{b.Key}">
+          <div class="{b.Class}" role="{b.Role}" aria-level="{b.Level}" on:mousedown="{blockDown(b.Key, e)}" on:mousemove="{blockMove(b.Key, e)}">
+            <template if="{b.HasMarker}"><span class="marker">{b.Marker}</span></template>
+            <template if="{b.HasRuns}"><span class="rt"><template each="{b.Runs}" item="u" key="{u.Key}"><template if="{u.Link}"><span class="{u.Class}" role="link" on:click="{openLink(u.URL, e)}">{u.Text}</span></template><template else><span class="{u.Class}">{u.Text}</span></template></template></span></template>
+            <template if="{b.IsCode}"><span class="cb">{b.Code}</span><span class="act copy" role="button" aria-label="Copy code" on:mousedown="{stopMouse(e)}" on:click="{copyBlock(b.Key, e)}"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg><span>{b.CopyLabel}</span></span></template>
+            <template if="{b.IsTable}"><table class="rtable">
+              <thead><tr><template each="{b.Head}" item="h" key="{h.Key}"><th data-align="{h.Align}"><template each="{h.Runs}" item="u" key="{u.Key}"><span class="{u.Class}">{u.Text}</span></template></th></template></tr></thead>
+              <tbody><template each="{b.Body}" item="row" key="{row.Key}"><tr><template each="{row.Cells}" item="d" key="{d.Key}"><td data-align="{d.Align}"><template each="{d.Runs}" item="u" key="{u.Key}"><span class="{u.Class}">{u.Text}</span></template></td></template></tr></template></tbody>
+            </table></template>
+          </div>
+        </template>
+      </template>
+      <template else>
+        <template if="{showPlaceholder()}"><div class="placeholder" aria-hidden="true">{Placeholder}</div></template>
+        <template each="{rowList()}" item="r" key="{r.Key}">
+          <div class="{r.Class}" on:mousedown="{rowDown(r.Key, e)}" on:mousemove="{rowMove(r.Key, e)}">
+            <template if="{r.Toggle}"><span class="toggle" class:folded="{r.Collapsed}" role="button" aria-label="{r.ToggleLabel}" on:mousedown="{stopMouse(e)}" on:click="{toggle(r.Key, e)}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{r.Chevron}" /></svg></span></template>
+            <template each="{r.Segs}" item="s" key="{s.Key}"><template if="{s.Caret}"><span class="caret" ref="{Caret}"></span></template><template else><span class="{s.Class}">{s.Text}</span></template></template>
+            <template if="{r.Copy}"><span class="act copy" role="button" aria-label="Copy code" on:mousedown="{stopMouse(e)}" on:click="{copyCode(r.Key, e)}"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg><span>{r.CopyLabel}</span></span></template>
+            <template if="{r.Preview}"><span class="act expand" role="button" aria-label="Preview as HTML table" on:mousedown="{stopMouse(e)}" on:click="{openPreview(r.Key, e)}"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg><span>Preview</span></span></template>
+          </div>
+        </template>
+
+      </template>
+      <span class="probe" ref="{Probe}" aria-hidden="true">0000000000</span>
+      <textarea class="sink" ref="{Sink}" readonly="{ReadOnly}" aria-label="{sinkLabel()}" spellcheck="false" autocomplete="off" on:input="{typed(e)}" on:focus="{gotFocus()}" on:blur="{lostFocus()}"></textarea>
+    </div>
+  </div>
+  <template if="{hasModal()}">
+    <div class="backdrop" on:mousedown="{CloseModal()}">
+      <div class="modal" ref="{Panel}" tabindex="-1" role="dialog" aria-modal="true" aria-label="Table preview" on:mousedown="{stopMouse(e)}">
+        <div class="modal-head"><span class="modal-title">Table preview</span><span class="modal-close" role="button" aria-label="Close" on:click="{CloseModal()}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg></span></div>
+        <div class="modal-body">
+          <table>
+            <thead><tr><template each="{modalHead()}" item="h" key="{h.Key}"><th data-align="{h.Align}"><template each="{h.Runs}" item="u" key="{u.Key}"><span class="{u.Class}">{u.Text}</span></template></th></template></tr></thead>
+            <tbody><template each="{modalBody()}" item="row" key="{row.Key}"><tr><template each="{row.Cells}" item="d" key="{d.Key}"><td data-align="{d.Align}"><template each="{d.Runs}" item="u" key="{u.Key}"><span class="{u.Class}">{u.Text}</span></template></td></template></tr></template></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </template>
+</div>

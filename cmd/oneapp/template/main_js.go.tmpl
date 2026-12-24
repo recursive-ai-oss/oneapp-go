@@ -1,0 +1,17 @@
+//go:build js && wasm
+
+// The browser build: MainPage as the custom element <app-main-page>.
+package main
+
+import (
+	"recursiveai.org/go/oneapp/browser"
+	"recursiveai.org/go/oneui"
+)
+
+func main() {
+	err := browser.Define("app-main-page", func(*browser.ElementHost) oneui.Component { return &MainPage{} })
+	if err != nil {
+		panic(err)
+	}
+	browser.Run()
+}

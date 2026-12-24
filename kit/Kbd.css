@@ -1,0 +1,1 @@
+.kbd { display: inline-flex; box-sizing: border-box; height: 20px; width: fit-content; min-width: 20px; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; border-radius: var(--radius-sm); background-color: var(--muted); color: var(--muted-foreground); font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }

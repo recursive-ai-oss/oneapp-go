@@ -1,0 +1,18 @@
+<Theme>
+  <div class="page">
+    <h1>Notes</h1>
+    <div class="row">
+      <Input ID="draft" Label="New note" Placeholder="Write a note" Value="{Draft}"
+             OnChange="{func(s string) { SetDraft(s) }}" OnSubmit="{func(s string) { Add(s) }}" />
+      <Button ID="add" OnClick="{func() { Add(Draft) }}">Add</Button>
+    </div>
+    <ul>
+      <template each="{Notes}" item="n" key="{n.ID}">
+        <li>
+          <span class="note">{n.Text}</span>
+          <Button Variant="ghost" Size="sm" OnClick="{func() { Remove(n.ID) }}">Delete</Button>
+        </li>
+      </template>
+    </ul>
+  </div>
+</Theme>

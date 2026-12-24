@@ -1,0 +1,4 @@
+.cell { padding: 8px; vertical-align: middle; white-space: nowrap; }
+.cell.center { text-align: center; }
+.cell.right { text-align: end; }
+.cell.medium { font-weight: 500; }

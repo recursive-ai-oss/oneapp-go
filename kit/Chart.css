@@ -1,0 +1,14 @@
+.chart { position: relative; display: flex; width: fit-content; flex-direction: column; gap: 4px; font-size: 12px; color: var(--foreground); }
+.row { display: flex; gap: 8px; }
+.yaxis { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; color: var(--muted-foreground); }
+.plot { position: relative; line-height: 0; outline: none; }
+.xaxis { display: flex; justify-content: space-around; color: var(--muted-foreground); }
+.legend { display: flex; justify-content: center; gap: 16px; }
+.entry { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 8px; height: 8px; border-radius: 2px; }
+.center { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 16px; }
+.value { font-size: 24px; font-weight: 700; line-height: 28px; }
+.sub { color: var(--muted-foreground); }
+.tooltip { position: absolute; z-index: 10; top: 8px; left: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-lg); background-color: var(--background); line-height: 18px; white-space: nowrap; pointer-events: none; }
+.name { font-weight: 500; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

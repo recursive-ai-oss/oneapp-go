@@ -1,0 +1,3 @@
+.collapsible { display: flex; flex-direction: column; gap: 8px; }
+.trigger { display: flex; width: fit-content; align-items: center; gap: 8px; padding: 0; border: 0; background-color: transparent; color: inherit; font: inherit; cursor: pointer; }
+.trigger:disabled { opacity: 0.5; }

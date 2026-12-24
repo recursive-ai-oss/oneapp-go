@@ -1,0 +1,5 @@
+<span class="anchor" ref="{Anchor}" style:width="{Width}">
+  <button forward-attrs class="trigger" id="{TriggerID}" ref="{Trigger}" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="{expandedAttr()}" aria-controls="{listboxID()}" aria-activedescendant="{currentID()}" aria-label="{Label}" aria-invalid="{invalidAttr()}" disabled="{Disabled}" class:placeholder="{empty()}" on:click="triggerClick" on:keydown="{triggerKey(e)}"><span class="value">{shownText()}</span><svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+  <template if="{isOpen()}"><div class="scrim" on:click="dismiss"></div></template>
+  <div class="layer" id="{listboxID()}" ref="{Layer}" role="listbox" class:closed="{!isOpen()}" on:click="{layerClick(e)}"><slot /></div>
+</span>

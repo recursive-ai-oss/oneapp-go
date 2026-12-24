@@ -1,0 +1,2 @@
+.list { display: inline-flex; box-sizing: border-box; width: fit-content; height: 32px; align-items: center; justify-content: center; padding: 3px; border-radius: var(--radius-lg); background-color: var(--muted); color: var(--muted-foreground); }
+.list.variant-line { gap: 4px; padding: 0; border-radius: 0; background-color: transparent; }

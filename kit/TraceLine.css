@@ -1,0 +1,6 @@
+.line { display: flex; flex-direction: column; color: var(--muted-foreground); }
+.head { display: flex; align-items: center; gap: 8px; }
+.icon { display: inline-block; width: 16px; text-align: center; }
+.detail { padding-left: 24px; }
+.error { color: var(--destructive); }
+.running .title { color: var(--foreground); }

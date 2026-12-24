@@ -1,0 +1,3 @@
+/* The class lands on the panel of Dialog, so the rules cannot be scoped. */
+:global(.root .panel.bare) { padding: 0; }
+:global(.root .panel.bare [data-slot=command]) { border: 0; }

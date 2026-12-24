@@ -1,0 +1,4 @@
+.alert { display: flex; box-sizing: border-box; width: 100%; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-lg); background-color: var(--card); color: var(--card-foreground); font-size: 14px; line-height: 20px; text-align: left; }
+.column { display: flex; flex: 1; flex-direction: column; gap: 2px; }
+.title { font-weight: 500; }
+.destructive { color: var(--destructive); }

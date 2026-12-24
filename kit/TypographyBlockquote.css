@@ -1,0 +1,2 @@
+.quote { margin: 24px 0 0 0; padding-left: 24px; border-inline-start: 2px solid var(--border); font-style: italic; font-size: 16px; line-height: 28px; }
+[dir="rtl"] .quote { padding-left: 0; padding-right: 24px; }

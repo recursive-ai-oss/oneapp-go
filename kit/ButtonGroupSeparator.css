@@ -1,0 +1,2 @@
+.sep { flex-shrink: 0; align-self: stretch; width: 1px; background-color: var(--input); }
+[data-orientation="vertical"] .sep { width: auto; height: 1px; }

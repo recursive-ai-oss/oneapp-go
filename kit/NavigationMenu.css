@@ -1,0 +1,14 @@
+.nav { position: relative; display: flex; width: fit-content; }
+.list { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style-type: none; }
+.entry { position: relative; display: flex; }
+.trigger, .link { display: inline-flex; box-sizing: border-box; height: 36px; align-items: center; justify-content: center; gap: 4px; padding: 6px 10px; border: 0; border-radius: var(--radius-lg); background-color: transparent; color: inherit; font-family: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; outline: none; }
+.trigger:hover, .link:hover, .trigger[aria-expanded="true"] { background-color: var(--muted); }
+.trigger:focus-visible, .link:focus-visible { box-shadow: 0 0 0 3px oklch(0.708 0 0 / 0.5); }
+.trigger:disabled { opacity: 0.5; pointer-events: none; }
+.chevron { width: 12px; height: 12px; line-height: 0; }
+.panel { position: absolute; top: 100%; left: 0; z-index: 50; width: 24rem; padding-top: 6px; }
+.box { display: flex; flex-direction: column; gap: 4px; padding: 4px; border-radius: var(--radius-lg); background-color: var(--popover); color: var(--popover-foreground); box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent), 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+.item { display: block; padding: 8px; border-radius: var(--radius-md); color: inherit; font-size: 14px; text-decoration: none; outline: none; }
+.item:hover, .item:focus { background-color: var(--muted); }
+.title { font-weight: 500; }
+.description { color: var(--muted-foreground); }

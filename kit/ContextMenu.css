@@ -1,0 +1,6 @@
+.scrim { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 49; }
+.content { box-sizing: border-box; position: fixed; z-index: 50; min-width: 128px; padding: 4px; border-radius: var(--radius-lg); background: var(--popover); color: var(--popover-foreground);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent), 0 4px 6px -1px rgba(0, 0, 0, 0.1); font-size: 14px; }
+.item { padding: 4px 8px; border-radius: var(--radius-md); cursor: default; outline: none; }
+.item:hover, .item:focus { background: var(--accent); color: var(--accent-foreground); }
+.item.disabled { opacity: 0.5; pointer-events: none; }

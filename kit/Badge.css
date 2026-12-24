@@ -1,0 +1,13 @@
+.badge {
+  display: inline-flex; box-sizing: border-box; width: fit-content; height: 20px; flex-shrink: 0;
+  align-items: center; justify-content: center; gap: 4px; overflow: hidden; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: var(--radius-4xl);
+  font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap;
+}
+.variant-default { background-color: var(--primary); color: var(--primary-foreground); }
+.variant-secondary { background-color: var(--secondary); color: var(--secondary-foreground); }
+.variant-destructive { background-color: oklch(var(--destructive-lch) / 0.1); color: var(--destructive); }
+.dark .variant-destructive { background-color: oklch(var(--destructive-lch) / 0.2); }
+.variant-outline { border-color: var(--border); color: var(--foreground); }
+.variant-ghost { color: var(--foreground); }
+.variant-link { color: var(--primary); }

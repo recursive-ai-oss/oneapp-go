@@ -1,0 +1,20 @@
+<Theme Dark="{Dark}">
+  <div class="demo">
+    <header class="head">
+      <h2 class="title">{Heading}</h2>
+      <label class="dark"><span>Dark</span><Switch ID="dark" Label="Dark mode" Checked="{Dark}" OnChange="{func(v bool) { Dark = v }}" /></label>
+    </header>
+    <div class="row">
+      <Button OnClick="{func() { Count() }}">Clicked {Clicks} times</Button>
+      <Button Variant="secondary">Secondary</Button>
+      <Button Variant="outline">Outline</Button>
+      <Button Variant="destructive">Delete</Button>
+      <Button Variant="ghost">Ghost</Button>
+    </div>
+    <div class="row">
+      <Badge>New</Badge>
+      <Input ID="name" Placeholder="Your name" />
+    </div>
+    <Calendar Bordered />
+  </div>
+</Theme>

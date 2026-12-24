@@ -1,0 +1,9 @@
+.otp { position: relative; display: inline-flex; width: fit-content; align-items: center; }
+.boxes { display: flex; align-items: center; }
+.box { box-sizing: border-box; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--input); border-left-width: 0; font-size: 14px; }
+.first { border-left-width: 1px; border-top-left-radius: var(--radius-lg); border-bottom-left-radius: var(--radius-lg); }
+.last { border-top-right-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
+.bad { border-color: var(--destructive); }
+.sep { display: flex; width: 24px; justify-content: center; color: var(--muted-foreground); }
+.field { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; }
+.otp:focus-within .box { border-color: var(--ring); }

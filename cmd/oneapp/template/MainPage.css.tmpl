@@ -1,0 +1,7 @@
+/* The padding adds the safe-area insets, so on a phone the content stays clear
+   of the status bar, cut-out and gesture bar; on a desktop they are 0. */
+.page {
+  padding: calc(24px + var(--safe-area-inset-top, 0px)) calc(24px + var(--safe-area-inset-right, 0px)) calc(24px + var(--safe-area-inset-bottom, 0px)) calc(24px + var(--safe-area-inset-left, 0px));
+}
+.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.echo { margin: 0; color: var(--muted-foreground); }

@@ -1,0 +1,28 @@
+# @@Name@@
+
+A OneApp program: HTML and CSS templates plus Go structs, a native window on
+Linux, Windows and macOS.
+
+A component is a struct embedding `oneui.Base` with a template of the same name
+(`Second.go`, `Second.html`, and `Second.css` if it has styles). Run
+`go generate ./...` after adding one; `go tool oneapp run .` then reloads saved
+templates and stylesheets of every component.
+
+```
+go generate ./...                    # compile MainPage.html and MainPage.css to Go
+go tool oneapp run . --headless --detach   # a development build with the listener on
+go tool oneapp call status
+go tool oneapp click '#count'
+go tool oneapp query '#count'        # "Clicked 1 times"
+go tool oneapp capture --out page.png
+go run .                             # the window
+go tool oneapp install .             # a build and a launcher entry
+go tool oneapp package . --format deb
+```
+
+`oneapp.json` holds the application id, name and version used by `install` and
+`package`. Replace `icon.png`: a square PNG of 512 pixels or more.
+
+With `oneapp new --browser`, `go tool oneapp package . --format web` also makes a
+site where the same page is the element `<app-main-page>`, and
+`go tool oneapp serve .` builds it and prints a local address to open.

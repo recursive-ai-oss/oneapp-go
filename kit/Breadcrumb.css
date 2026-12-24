@@ -1,0 +1,3 @@
+.crumbs { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted-foreground); }
+.crumb { display: flex; align-items: center; gap: 6px; }
+.page { color: var(--foreground); }

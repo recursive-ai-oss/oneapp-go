@@ -1,0 +1,7 @@
+<Theme><div>
+  <Button ID="sheet-open" OnClick="{func() { sheetModel().Show() }}">Open sheet</Button>
+  <Dialog Model="{sheetModel()}" Side="right" Label="Edit profile">
+    <Button ID="sheet-save" OnClick="{func() { sheetModel().Hide() }}">Save changes</Button>
+  </Dialog>
+  <NavigationMenu id="nav" Label="Main" Items="{links()}" />
+</div></Theme>

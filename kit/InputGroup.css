@@ -1,0 +1,5 @@
+.group { display: flex; box-sizing: border-box; position: relative; width: 100%; min-width: 0; height: 32px; align-items: center; border: 1px solid var(--input); border-radius: var(--radius-lg); }
+.group:has([data-align^="block"]) { flex-direction: column; height: auto; }
+.group:has(textarea) { height: auto; }
+.group:focus-within { border-color: var(--ring); box-shadow: 0 0 0 3px oklch(0.708 0 0 / 0.5); }
+.group:has([aria-invalid="true"]) { border-color: var(--destructive); }

@@ -1,0 +1,7 @@
+<span class="anchor" ref="{Anchor}">
+  <span class="trigger" ref="{Trigger}" on:click="toggle" on:keydown="{triggerKey(e)}"><slot name="trigger" /></span>
+  <template if="{isOpen()}">
+    <div class="scrim" on:click="dismiss"></div>
+    <div forward-attrs class="layer" id="{ID}" ref="{Layer}" role="dialog" aria-label="{Label}" tabindex="-1" class:flush="{Flush}" style:width="{widthCSS()}" on:keydown="{layerKey(e)}" on:focus="{panelFocus(e)}"><slot /></div>
+  </template>
+</span>

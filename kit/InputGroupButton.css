@@ -1,0 +1,6 @@
+.button { display: inline-flex; box-sizing: border-box; height: 24px; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; border: 0; border-radius: var(--radius-sm); background-color: transparent; color: inherit; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; outline: none; }
+.button:hover { background-color: var(--muted); }
+.button:focus-visible { box-shadow: 0 0 0 3px oklch(0.708 0 0 / 0.5); }
+.button:disabled { opacity: 0.5; pointer-events: none; }
+.variant-secondary { background-color: var(--secondary); color: var(--secondary-foreground); }
+.size-icon-xs { width: 24px; padding: 0; }

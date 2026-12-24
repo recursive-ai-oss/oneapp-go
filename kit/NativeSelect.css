@@ -1,0 +1,7 @@
+.wrap { position: relative; display: inline-block; width: fit-content; }
+.select { box-sizing: border-box; height: 32px; min-width: 0; padding: 4px 32px 4px 10px; border: 1px solid var(--input); border-radius: var(--radius-lg); background-color: transparent; color: inherit; font-family: inherit; font-size: 14px; appearance: none; outline: none; }
+.size-sm { height: 28px; border-radius: var(--radius-md); }
+.select:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 3px oklch(0.708 0 0 / 0.5); }
+.select[aria-invalid="true"] { border-color: var(--destructive); }
+.select:disabled { opacity: 0.5; }
+.icon { position: absolute; top: 50%; right: 10px; width: 16px; height: 16px; margin-top: -8px; line-height: 0; color: var(--muted-foreground); pointer-events: none; }

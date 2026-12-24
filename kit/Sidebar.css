@@ -1,0 +1,9 @@
+.shell { display: flex; width: 100%; min-height: 240px; }
+.sidebar { width: 16rem; flex: none; overflow: hidden; background: var(--sidebar); color: var(--sidebar-foreground); border-right: 1px solid var(--sidebar-border); }
+.sidebar.collapsed { width: 3rem; }
+.menu { display: flex; flex-direction: column; gap: 4px; padding: 8px; }
+.entry { height: 32px; padding: 0 8px; border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; font-family: inherit; font-size: 14px; text-align: left; white-space: nowrap; overflow: hidden; outline: none; }
+.entry:hover, .entry[data-active="true"] { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); }
+.entry:focus-visible, .trigger:focus-visible { box-shadow: 0 0 0 2px var(--sidebar-ring); }
+.inset { flex: 1; min-width: 0; padding: 8px; }
+.trigger { width: 28px; height: 28px; border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; outline: none; }

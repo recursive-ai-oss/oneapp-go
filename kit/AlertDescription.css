@@ -1,0 +1,2 @@
+.desc { color: var(--muted-foreground); }
+[data-variant="destructive"] .desc { color: var(--destructive); }

@@ -1,0 +1,12 @@
+.checkbox {
+  display: flex; flex-shrink: 0; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 16px; height: 16px; padding: 0; border: 1px solid var(--input); border-radius: 4px;
+  background-color: transparent; color: var(--primary-foreground); outline: none; cursor: pointer;
+}
+.checkbox[aria-checked="true"] { border-color: var(--primary); background-color: var(--primary); }
+.checkbox:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
+.checkbox[aria-invalid="true"] { border-color: var(--destructive); box-shadow: 0 0 0 3px oklch(var(--destructive-lch) / 0.2); }
+.checkbox:disabled { pointer-events: none; cursor: not-allowed; opacity: 0.5; }
+.dark .checkbox { background-color: color-mix(in oklab, var(--input) 30%, transparent); }
+.dark .checkbox[aria-checked="true"] { background-color: var(--primary); }
+.dark .checkbox[aria-invalid="true"] { box-shadow: 0 0 0 3px oklch(var(--destructive-lch) / 0.4); }

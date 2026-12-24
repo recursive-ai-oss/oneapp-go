@@ -1,0 +1,4 @@
+<span forward-attrs class="anchor" ref="{Anchor}" on:mouseenter="enter" on:mouseleave="leave" on:focusin="enter" on:focusout="leave" on:keydown="{key(e)}">
+  <slot />
+  <template if="{isShown()}"><div class="layer" id="{ID}" ref="{Layer}" role="tooltip">{Text}</div></template>
+</span>

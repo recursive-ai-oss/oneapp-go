@@ -1,0 +1,2 @@
+.list { margin: 24px 0; padding: 0; margin-left: 24px; list-style-type: disc; font-size: 16px; line-height: 28px; }
+[dir="rtl"] .list { margin-left: 0; margin-right: 24px; }

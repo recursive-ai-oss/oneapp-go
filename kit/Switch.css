@@ -1,0 +1,15 @@
+.switch {
+  display: inline-flex; flex-shrink: 0; align-items: center; box-sizing: border-box; width: 32px; height: 18.4px; padding: 0;
+  border: 1px solid transparent; border-radius: 9999px; background-color: var(--input); outline: none; cursor: pointer;
+}
+.switch[aria-checked="true"] { background-color: var(--primary); }
+.switch:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
+.switch:disabled { pointer-events: none; cursor: not-allowed; opacity: 0.5; }
+.thumb { display: block; box-sizing: border-box; width: 16px; height: 16px; border-radius: 9999px; background-color: var(--background); }
+.switch[aria-checked="true"] .thumb { margin-left: auto; }
+.switch.size-sm { width: 24px; height: 14px; }
+.switch.size-sm .thumb { width: 12px; height: 12px; }
+.dark .switch { background-color: color-mix(in oklab, var(--input) 80%, transparent); }
+.dark .switch[aria-checked="true"] { background-color: var(--primary); }
+.dark .thumb { background-color: var(--foreground); }
+.dark .switch[aria-checked="true"] .thumb { background-color: var(--primary-foreground); }

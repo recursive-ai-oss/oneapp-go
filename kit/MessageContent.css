@@ -1,0 +1,2 @@
+.content { display: flex; width: 100%; min-width: 0; flex-direction: column; gap: 10px; overflow-wrap: break-word; }
+[data-align="end"] .content { align-items: flex-end; }

@@ -1,0 +1,4 @@
+.marker { position: relative; display: flex; width: 100%; box-sizing: border-box; min-height: 16px; align-items: center; gap: 8px; font-size: 14px; color: var(--muted-foreground); text-align: left; }
+.border { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.separator { justify-content: center; }
+.separator::before, .separator::after { content: ""; height: 1px; flex: 1; min-width: 0; background-color: var(--border); }

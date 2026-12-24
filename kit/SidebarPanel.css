@@ -1,0 +1,7 @@
+.sidebar { position: relative; display: flex; box-sizing: border-box; flex-shrink: 0; align-self: stretch; overflow: hidden; background-color: var(--sidebar); color: var(--sidebar-foreground); font-size: 14px; }
+.inner { display: flex; box-sizing: border-box; flex: 1; min-width: 0; flex-direction: column; overflow: hidden; }
+.floating { padding: 8px; background-color: transparent; }
+.floating .inner { border: 1px solid var(--sidebar-border); border-radius: var(--radius-lg); background-color: var(--sidebar); box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); }
+.rail { position: absolute; top: 0; bottom: 0; right: 0; width: 8px; padding: 0; border: 0; background-color: transparent; cursor: col-resize; }
+.right { order: 1; }
+.right .rail { right: auto; left: 0; }

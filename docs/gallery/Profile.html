@@ -1,0 +1,21 @@
+<Theme>
+  <Card>
+    <CardHeader><CardTitle>Profile</CardTitle></CardHeader>
+    <CardContent>
+      <Label For="name">Name</Label>
+      <Input ID="name" Value="{Name}" OnChange="{func(s string) { SetName(s) }}" />
+      <Switch ID="updates" Label="Send updates" Checked="{Updates}" OnChange="{func(on bool) { SetUpdates(on) }}" />
+      <SelectBox Model="{Role()}" TriggerID="role" Label="Role" Placeholder="Choose a role">
+        <SelectItem Model="{Role()}" Value="admin">Admin</SelectItem>
+        <SelectItem Model="{Role()}" Value="member">Member</SelectItem>
+      </SelectBox>
+      <Button ID="ask" OnClick="{func() { Ask() }}">Save</Button>
+      <p id="saved">{Saved}</p>
+    </CardContent>
+  </Card>
+  <Dialog Model="{Confirm()}" Label="Save changes?">
+    <DialogFooter>
+      <Button ID="yes" OnClick="{func() { Save() }}">Save</Button>
+    </DialogFooter>
+  </Dialog>
+</Theme>

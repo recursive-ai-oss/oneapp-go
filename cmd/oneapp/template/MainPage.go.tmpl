@@ -1,0 +1,21 @@
+package main
+
+import (
+	"recursiveai.org/go/oneui"
+)
+
+// MainPage is the app's one component: a card with a text field and a counter
+// button. Every binding in MainPage.html is checked when `go generate` runs.
+type MainPage struct {
+	oneui.Base
+	// Greeting is the text typed into the field.
+	Greeting string `oneui:"state"`
+	// Count is how many times the button was clicked.
+	Count int `oneui:"state"`
+}
+
+// Increment counts one click.
+func (m *MainPage) Increment() { m.SetCount(m.Count + 1) }
+
+// ChangeGreeting is the field's callback.
+func (m *MainPage) ChangeGreeting(s string) { m.SetGreeting(s) }

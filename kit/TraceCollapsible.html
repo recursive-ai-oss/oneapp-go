@@ -1,0 +1,1 @@
+<div forward-attrs class="trace" data-slot="trace-collapsible" data-status="{Status}"><button type="button" class="trigger" aria-expanded="{expanded()}" on:click="toggle">{Title}</button><template if="{isOpen()}"><div class="detail"><template if='{Detail != ""}'><pre>{Detail}</pre></template><slot /></div></template></div>

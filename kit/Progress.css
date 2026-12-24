@@ -1,0 +1,4 @@
+.progress { width: 100%; height: 4px; overflow: hidden; border-radius: 9999px; background: var(--muted); }
+.bar { height: 100%; background: var(--primary); }
+.busy { animation: fade 2s ease-in-out infinite; }
+@keyframes fade { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }

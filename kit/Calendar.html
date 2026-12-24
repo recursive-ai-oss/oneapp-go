@@ -1,0 +1,32 @@
+<div forward-attrs id="{ID}"><div class="cal" class:bordered="{Bordered}">
+  <div class="months">
+    <template each="{monthGrid()}" item="mo" key="{mo.Key}">
+      <div class="month">
+        <div class="caption">
+          <template if="{mo.ShowPrev}"><button class="nav prev" type="button" aria-label="Go to the previous month" aria-disabled="{mo.PrevOff}" on:click="prev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button></template>
+          <div class="title">{mo.Title}</div>
+          <template if="{mo.ShowNext}"><button class="nav next" type="button" aria-label="Go to the next month" aria-disabled="{mo.NextOff}" on:click="next"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></template>
+        </div>
+        <div class="grid" role="grid" aria-label="{mo.Title}" on:keydown="{key(e)}">
+          <div class="row heads" role="row">
+            <template each="{weekHeads()}" item="h" key="{h.Key}"><div class="head" role="columnheader" aria-label="{h.Full}">{h.Text}</div></template>
+          </div>
+          <template each="{mo.Weeks}" item="w" key="{w.Key}">
+            <div class="row" role="row">
+              <template each="{w.Days}" item="d" key="{d.Key}">
+                <div class="cell" role="gridcell" aria-selected="{d.Pressed}">
+                  <template if="{d.Roving}">
+                    <button class="day" ref="{Roving}" type="button" tabindex="0" aria-label="{d.Label}" aria-disabled="{d.Disabled}" aria-current="{d.Current}" class:selected="{d.Selected}" class:rstart="{d.RangeStart}" class:rend="{d.RangeEnd}" class:rmid="{d.RangeMid}" class:today="{d.Today}" class:outside="{d.Outside}" class:unavail="{d.Unavail}" on:click="{pick(d.Key)}">{d.Num}</button>
+                  </template>
+                  <template else>
+                    <button class="day" type="button" tabindex="-1" aria-label="{d.Label}" aria-disabled="{d.Disabled}" aria-current="{d.Current}" class:selected="{d.Selected}" class:rstart="{d.RangeStart}" class:rend="{d.RangeEnd}" class:rmid="{d.RangeMid}" class:today="{d.Today}" class:outside="{d.Outside}" class:unavail="{d.Unavail}" on:click="{pick(d.Key)}">{d.Num}</button>
+                  </template>
+                </div>
+              </template>
+            </div>
+          </template>
+        </div>
+      </div>
+    </template>
+  </div>
+</div></div>

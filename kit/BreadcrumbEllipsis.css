@@ -1,0 +1,2 @@
+.ellipsis { position: relative; display: flex; width: 20px; height: 20px; align-items: center; justify-content: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

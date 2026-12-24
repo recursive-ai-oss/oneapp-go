@@ -1,0 +1,1 @@
+<nav forward-attrs aria-label="{name()}"><ol class="crumbs"><template each="{rows()}" item="r" index="i" key="{i}"><li class="crumb"><template if="{r.Last}"><span class="page" aria-current="page">{r.Text}</span></template><template else><span>{r.Text}</span><span class="sep" aria-hidden="true">/</span></template></li></template><slot /></ol></nav>

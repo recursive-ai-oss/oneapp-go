@@ -1,0 +1,8 @@
+.link { display: inline-flex; box-sizing: border-box; height: 32px; min-width: 32px; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border: 1px solid transparent; border-radius: var(--radius-lg); background-color: transparent; color: inherit; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; outline: none; }
+.link:hover { background-color: var(--muted); }
+.link:focus-visible { box-shadow: 0 0 0 3px oklch(0.708 0 0 / 0.5); }
+.link:disabled { opacity: 0.5; pointer-events: none; }
+.page { padding: 0; width: 32px; }
+.active { border-color: var(--border); }
+.previous { padding-left: 6px; padding-right: 10px; }
+.next { padding-left: 10px; padding-right: 6px; }

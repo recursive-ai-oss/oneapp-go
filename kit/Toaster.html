@@ -1,0 +1,11 @@
+<div forward-attrs class="toaster" role="region" aria-live="polite" aria-label="{labelText()}">
+  <template each="{visibleItems()}" item="t" key="{t.ID}">
+    <div class="toast" role="status" class:success='{t.Variant == "success"}' class:error='{t.Variant == "error"}' class:warning='{t.Variant == "warning"}' class:info='{t.Variant == "info"}'>
+      <div class="body">
+        <div class="title">{t.Title}</div>
+        <template if='{t.Description != ""}'><div class="desc">{t.Description}</div></template>
+      </div>
+      <template if='{t.ActionLabel != ""}'><button class="action" type="button" on:click="{act(t.ID)}">{t.ActionLabel}</button></template>
+    </div>
+  </template>
+</div>

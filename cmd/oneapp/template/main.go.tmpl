@@ -1,0 +1,40 @@
+// Command @@Package@@ is a OneApp program: one component built from the kit.
+package main
+
+import (
+	_ "embed" // the icon travels inside the program
+	"fmt"
+	"os"
+
+	"recursiveai.org/go/oneapp"
+	"recursiveai.org/go/oneui"
+)
+
+//go:embed icon.png
+var icon []byte
+
+// oneapp.json names the application once, for the program and its packages.
+//
+//go:embed oneapp.json
+var project []byte
+
+//go:generate go tool oneapp generate -use recursiveai.org/go/oneapp/kit
+
+func main() {
+	opts := []oneapp.Option{
+		oneapp.WithProject(project),
+		oneapp.WithTitle("@@Name@@"),
+		oneapp.WithSize(480, 360),
+		oneapp.WithIcon(icon),
+		oneapp.WithRoot(func() oneui.Component { return &MainPage{} }),
+	}
+	for _, a := range os.Args[1:] {
+		if a == "--headless" { // no window and no GPU: drive it through the harness
+			opts = append(opts, oneapp.WithHeadless(true))
+		}
+	}
+	if err := oneapp.Run(opts...); err != nil {
+		fmt.Fprintln(os.Stderr, "@@Package@@:", err)
+		os.Exit(1)
+	}
+}

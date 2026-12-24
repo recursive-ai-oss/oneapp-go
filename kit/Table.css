@@ -1,0 +1,2 @@
+.container { position: relative; width: 100%; overflow-x: auto; }
+.table { width: 100%; caption-side: bottom; border-collapse: collapse; font-size: 14px; }

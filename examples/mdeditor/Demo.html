@@ -1,0 +1,22 @@
+<Theme Dark="{Dark}"><div class="page">
+  <header class="head">
+    <h1 class="title">{Heading}</h1>
+    <label class="switch">Dark <Switch Checked="{Dark}" Label="Dark theme" OnChange="{func(on bool) { ChangeDark(on) }}" /></label>
+  </header>
+  <main class="grid">
+    <section class="panel full">
+      <h2>Editor</h2>
+      <div id="md-full" class="slot"><MarkdownEditor Value="{Sample()}" Placeholder="Start writing…" Label="Document" OnInput="{func(s string) { Typed(s) }}" OnChange="{func(s string) { Settled(s) }}" /></div>
+      <p id="md-status" class="status">{Status}</p>
+    </section>
+    <section class="panel side">
+      <h2>Message</h2>
+      <div id="md-readonly" class="slot body"><MarkdownEditor Value="{Message()}" ReadOnly="{true}" Mode="autosize" Label="Message" /></div>
+      <h2>Composer</h2>
+      <div id="md-composer" class="slot composer"><MarkdownEditor Mode="autosize" Value="{Draft}" Placeholder="Type a message… (Ctrl+Enter sends)" Label="Message composer" SubmitOnModEnter="{true}" OnInput="{func(s string) { ChangeDraft(s) }}" OnSubmit="{func(s string) { Submit(s) }}" /></div>
+      <div id="md-log" class="log">
+        <template each="{Sent}" item="m" key="{m.Key}"><div class="sent"><MarkdownEditor Value="{m.Text}" ReadOnly="{true}" Mode="autosize" Label="Sent message" /></div></template>
+      </div>
+    </section>
+  </main>
+</div></Theme>

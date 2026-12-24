@@ -1,0 +1,7 @@
+<span class="anchor" ref="{Anchor}">
+  <span class="trigger" ref="{Trigger}" on:click="triggerClick" on:keydown="{triggerKey(e)}"><slot name="trigger" /></span>
+  <template if="{isOpen()}">
+    <div class="scrim" on:click="dismiss"></div>
+    <div forward-attrs class="layer" id="{ID}" ref="{Layer}" role="menu" aria-label="{Label}" tabindex="-1" on:keydown="{layerKey(e)}" on:click="{layerClick(e)}" on:focus="{menuFocus(e)}"><slot /></div>
+  </template>
+</span>

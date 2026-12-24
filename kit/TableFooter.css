@@ -1,0 +1,2 @@
+.foot { border-top: 1px solid var(--border); background-color: oklch(var(--muted-lch) / 0.5); font-weight: 500; }
+.foot tr { border-bottom-width: 0; }

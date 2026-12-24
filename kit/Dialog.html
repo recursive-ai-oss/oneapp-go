@@ -1,0 +1,12 @@
+<template if="{isOpen()}">
+  <div class="{rootClasses()}" ref="{Root}" on:keydown="{onKey(e)}">
+    <div class="backdrop" data-slot="{overlaySlot()}" tabindex="-1" on:mousedown="{onBackdrop(e)}"></div>
+    <div forward-attrs id="{ID}" class="panel" ref="{Panel}" role="{roleName()}" aria-modal="true" aria-label="{Label}" aria-labelledby="{LabelledBy}" aria-describedby="{DescribedBy}" tabindex="-1" on:focus="{panelFocus(e)}" style:max-width="{MaxWidth}">
+      <template if="{handle()}"><div class="handle" aria-hidden="true"></div></template>
+      <slot />
+      <template if="{!HideClose}">
+        <div class="close"><Button Variant="ghost" Size="icon-sm" Label="Close" OnClick="{func() { Close() }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></Button></div>
+      </template>
+    </div>
+  </div>
+</template>

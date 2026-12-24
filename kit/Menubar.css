@@ -1,0 +1,10 @@
+.menubar { display: inline-flex; gap: 2px; height: 32px; padding: 3px; box-sizing: border-box; border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.menu { position: relative; display: flex; }
+.title { padding: 2px 6px; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; font-family: inherit; font-size: 14px; font-weight: 500; outline: none; }
+.title:disabled { opacity: 0.5; }
+.title:hover, .title:focus, .title[aria-expanded="true"] { background: var(--muted); }
+.content { box-sizing: border-box; position: absolute; top: 100%; left: 0; margin-top: 6px; z-index: 50; min-width: 144px; padding: 4px; border-radius: var(--radius-lg); background: var(--popover); color: var(--popover-foreground);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent), 0 4px 6px -1px rgba(0, 0, 0, 0.1); font-size: 14px; }
+.item { padding: 4px 8px; border-radius: var(--radius-md); cursor: default; outline: none; white-space: nowrap; }
+.item:hover, .item:focus { background: var(--accent); color: var(--accent-foreground); }
+.item.disabled { opacity: 0.5; pointer-events: none; }

@@ -1,0 +1,7 @@
+.field { display: flex; width: 100%; flex-direction: column; gap: 8px; }
+.horizontal { flex-direction: row; align-items: center; }
+.invalid { color: var(--destructive); }
+.disabled { opacity: 0.5; }
+.label { font-size: 14px; font-weight: 500; line-height: 1.375; }
+.hint { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted-foreground); }
+.error { margin: 0; font-size: 14px; color: var(--destructive); }

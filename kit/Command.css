@@ -1,0 +1,11 @@
+.command { display: flex; box-sizing: border-box; flex-direction: column; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-xl); background-color: var(--popover); color: var(--popover-foreground); font-size: 14px; }
+.input { height: 32px; padding: 0 8px; border: 0; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--input) 30%, transparent); color: inherit; font-family: inherit; font-size: 14px; outline: none; }
+.list { display: flex; flex-direction: column; }
+.heading { padding: 6px 8px; font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
+.sep { height: 1px; flex-shrink: 0; margin: 4px -4px; background-color: var(--border); }
+.option { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--radius-sm); line-height: 20px; cursor: default; }
+.option[aria-selected="true"] { background-color: var(--muted); }
+.option[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.shortcut { margin-left: auto; font-size: 12px; letter-spacing: 1.2px; color: var(--muted-foreground); }
+.empty { padding: 24px 0; text-align: center; }
+[hidden] { display: none; }

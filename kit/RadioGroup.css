@@ -1,0 +1,10 @@
+.radios { display: flex; flex-direction: column; gap: 8px; }
+.horizontal { flex-direction: row; gap: 16px; }
+.row { display: flex; align-items: center; gap: 8px; }
+.radio { box-sizing: border-box; width: 16px; height: 16px; flex-shrink: 0; padding: 0; border-radius: 9999px; border: 1px solid var(--input); background-color: transparent; display: inline-flex; align-items: center; justify-content: center; outline: none; }
+.radio[aria-checked="true"] { background-color: var(--primary); border-color: var(--primary); }
+.radio[aria-invalid="true"] { border-color: var(--destructive); }
+.radio:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 3px oklch(0.708 0 0 / 0.5); }
+.radio:disabled { opacity: 0.5; cursor: not-allowed; }
+.dot { width: 8px; height: 8px; border-radius: 9999px; background-color: var(--primary-foreground); }
+label { font-size: 14px; font-weight: 500; line-height: 14px; }

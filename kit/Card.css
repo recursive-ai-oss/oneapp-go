@@ -1,0 +1,7 @@
+.card {
+  display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; overflow: hidden;
+  padding: 16px 0; border-radius: var(--radius-xl);
+  background-color: var(--card); color: var(--card-foreground); font-size: 14px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+.card.size-sm { gap: 12px; padding: 12px 0; }

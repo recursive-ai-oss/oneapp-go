@@ -1,0 +1,2 @@
+.p { margin: 0; font-size: 16px; line-height: 28px; }
+.p:not(:first-child) { margin-top: 24px; }

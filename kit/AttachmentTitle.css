@@ -1,0 +1,2 @@
+.title { display: block; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+[data-state="error"] .title { color: var(--destructive); }

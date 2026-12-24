@@ -1,0 +1,14 @@
+module @@Module@@
+
+go 1.24
+
+require (
+	recursiveai.org/go/oneapp @@Version@@
+	recursiveai.org/go/oneui @@OneUI@@
+)
+
+// The oneapp command and the template generator, run as `go tool oneapp ...`.
+tool (
+	recursiveai.org/go/oneapp/cmd/oneapp
+	recursiveai.org/go/oneui/cmd/oneui
+)

@@ -1,0 +1,18 @@
+<Theme>
+  <div class="page">
+    <Card>
+      <CardHeader>
+        <CardTitle>@@Name@@</CardTitle>
+        <CardDescription>Edit MainPage.html and save: the running app updates.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div class="stack">
+          <Label For="greeting">Greeting</Label>
+          <Input ID="greeting" Placeholder="Type here" Value="{Greeting}" OnChange="{func(s string) { ChangeGreeting(s) }}" />
+          <p id="greeting-echo" class="echo">{Greeting}</p>
+          <Button ID="count" OnClick="{func() { Increment() }}">Clicked {Count} times</Button>
+        </div>
+      </CardContent>
+    </Card>
+  </div>
+</Theme>

@@ -1,0 +1,21 @@
+/* Above the popovers and hover cards of the page, which are at 50. */
+.root { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; justify-content: center; }
+.backdrop { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.1); }
+.panel { position: relative; box-sizing: border-box; width: calc(100% - 32px); max-width: 384px; display: flex; flex-direction: column; gap: 16px; padding: 16px;
+  background: var(--background, #ffffff); color: var(--foreground, #0a0a0a); border-radius: var(--radius-xl, 14px);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground, #0a0a0a) 10%, transparent); font-size: 14px; outline: none; }
+.close { position: absolute; top: 8px; right: 8px; }
+.root.sheet { justify-content: flex-end; align-items: stretch; }
+.root.side-left { justify-content: flex-start; }
+.sheet .panel { width: 75%; border-radius: 0; }
+.root.sheet .backdrop { background-color: oklch(0 0 0 / 0.1); }
+.root.drawer .backdrop { background-color: oklch(0 0 0 / 0.3); }
+.root.sheet .panel { position: absolute; top: 0; bottom: 0; right: 0; box-sizing: border-box; width: 75%; max-width: 24rem; margin: 0; padding: 0; border-radius: 0; overflow-y: auto; }
+.root.sheet.side-left .panel { right: auto; left: 0; }
+.root.sheet.side-top .panel { left: 0; bottom: auto; width: 100%; max-width: none; }
+.root.sheet.side-bottom .panel { left: 0; top: auto; width: 100%; max-width: none; }
+.root.drawer .panel { top: 8px; bottom: 8px; right: 8px; border-radius: 24px; }
+.root.drawer.side-left .panel { right: auto; left: 8px; }
+.root.drawer.side-top .panel { left: 8px; right: 8px; bottom: auto; width: auto; max-width: none; text-align: center; }
+.root.drawer.side-bottom .panel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-width: none; text-align: center; }
+.handle { width: 100px; height: 4px; flex-shrink: 0; margin: 8px auto; border-radius: 9999px; background-color: var(--muted); }

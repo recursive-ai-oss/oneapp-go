@@ -1,0 +1,1 @@
+.input { box-sizing: border-box; width: 100%; height: 32px; padding: 0 10px; border: 1px solid var(--input); border-radius: var(--radius-lg); background-color: var(--background); color: inherit; font-family: inherit; font-size: 14px; }

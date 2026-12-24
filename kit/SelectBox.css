@@ -1,0 +1,13 @@
+.anchor { position: relative; display: inline-flex; }
+.trigger { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 32px; box-sizing: border-box; padding: 8px 10px; white-space: nowrap;
+  background: transparent; color: var(--foreground, #0a0a0a); border: 1px solid var(--input, #e5e5e5); border-radius: var(--radius-lg, 10px); font: inherit; font-size: 14px; font-weight: 400; line-height: 20px; cursor: pointer; outline: none; }
+.trigger:focus-visible { border-color: var(--ring, #a3a3a3); box-shadow: 0 0 0 3px rgba(163, 163, 163, 0.5); }
+.trigger[aria-invalid=true] { border-color: var(--destructive, #e7000b); }
+.trigger[disabled] { opacity: 0.5; cursor: not-allowed; }
+.trigger.placeholder { color: var(--muted-foreground, #737373); }
+.chevron { opacity: 0.5; flex: none; }
+.scrim { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 49; }
+.layer { position: absolute; top: 100%; left: 0; margin-top: 4px; z-index: 50; visibility: hidden; box-sizing: border-box; width: max-content; min-width: 100%; max-height: 384px; overflow-y: auto; padding: 4px;
+  background: var(--popover, #ffffff); color: var(--popover-foreground, #0a0a0a); border-radius: var(--radius-lg, 10px);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground, #0a0a0a) 10%, transparent), 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); font-size: 14px; }
+.layer.closed { display: none; }
