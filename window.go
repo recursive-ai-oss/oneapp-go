@@ -634,6 +634,17 @@ func isTextControl(tag, typ string) bool {
 	return false
 }
 
+// keyValue is the page's key and code of a key event. A press the input method
+// took has the key "Process" (UI Events KeyboardEvent key values), so nothing
+// types its character or acts on it: the text arrives as composition or text.
+func keyValue(e event.Key) (key, code string) {
+	key, code = native.KeyValue(e.Key, e.Modifiers)
+	if e.Processed {
+		key = "Process"
+	}
+	return key, code
+}
+
 // handle routes one platform event into the page.
 func (w *Window) handle(ev event.Event) {
 	now := w.app.nowMS()
@@ -648,7 +659,7 @@ func (w *Window) handle(ev event.Event) {
 	}
 	switch e := ev.(type) {
 	case event.Key:
-		k, c := native.KeyValue(e.Key, e.Modifiers)
+		k, c := keyValue(e)
 		in := onerender.KeyInput{Key: k, Code: c, Modifiers: native.ModifiersOf(e.Modifiers), Repeat: e.Repeat, Location: keyLocation(c)}
 		if w.previewKey(in, e) {
 			return
@@ -750,7 +761,7 @@ func (w *Window) handle(ev event.Event) {
 	case event.Scroll:
 		w.wheelInput(e)
 	case event.Key:
-		k, c := native.KeyValue(e.Key, e.Modifiers)
+		k, c := keyValue(e)
 		in := onerender.KeyInput{Key: k, Code: c, Modifiers: native.ModifiersOf(e.Modifiers), Repeat: e.Repeat, Location: keyLocation(c)}
 		if e.Down && len([]rune(k)) == 1 && in.Modifiers&(onerender.ModControl|onerender.ModAlt|onerender.ModMeta) == 0 {
 			// The page inserts the character of a one-character key itself, but the

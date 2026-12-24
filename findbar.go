@@ -202,7 +202,7 @@ func (w *Window) findPointer(f *findBar, e event.PointerButton) {
 
 // findKey handles a key while the bar has the keyboard.
 func (w *Window) findKey(f *findBar, e event.Key) bool {
-	k, c := native.KeyValue(e.Key, e.Modifiers)
+	k, c := keyValue(e)
 	m := native.ModifiersOf(e.Modifiers)
 	command := m&(onerender.ModControl|onerender.ModMeta) != 0 && m&onerender.ModAlt == 0
 	switch {

@@ -93,7 +93,7 @@ func (w *Window) textInput(ev event.Event) bool {
 	// A system menu takes the keyboard itself; a key that reaches the window
 	// while one is open, an injected one, still closes it with Escape.
 	if m := w.text.menu; m != nil && m.popup == nil {
-		if e, ok := ev.(event.Key); ok && e.Down && e.Key == keys.KeyEscape {
+		if e, ok := ev.(event.Key); ok && e.Down && !e.Processed && e.Key == keys.KeyEscape {
 			w.closeMenu()
 			return true
 		}
@@ -178,7 +178,7 @@ func (w *Window) textAfter(ev event.Event) {
 		if !e.Down || k != nil && k.DefaultPrevented {
 			return
 		}
-		key, _ := native.KeyValue(e.Key, e.Modifiers)
+		key, _ := keyValue(e)
 		m := native.ModifiersOf(e.Modifiers)
 		command := m&(onerender.ModControl|onerender.ModMeta) != 0 && m&onerender.ModAlt == 0
 		switch s := undokeys.Match(key, m&onerender.ModControl != 0, m&onerender.ModMeta != 0, m&onerender.ModShift != 0, m&onerender.ModAlt != 0, runtime.GOOS == "darwin"); {
